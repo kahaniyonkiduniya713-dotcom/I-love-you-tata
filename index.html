@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tata ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(180deg,#ffe4f0,#ffd2e6);
+color:#444;
+overflow:hidden;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:25px;
+box-sizing:border-box;
+opacity:0;
+transform:scale(0.96);
+transition:all 0.6s ease;
+pointer-events:none;
+}
+
+.page.active{
+opacity:1;
+transform:scale(1);
+pointer-events:auto;
+}
+
+h1{
+font-size:22px;
+color:#ff4f8b;
+text-align:center;
+margin-bottom:15px;
+}
+
+p{
+font-size:15px;
+text-align:center;
+line-height:1.6;
+max-width:330px;
+}
+
+img{
+max-width:85%;
+height:auto;
+border-radius:18px;
+box-shadow:0 8px 25px rgba(0,0,0,0.1);
+margin-bottom:15px;
+}
+
+/* Button */
+.btn{
+background:#ff4f8b;
+color:white;
+padding:12px 22px;
+border:none;
+border-radius:30px;
+font-size:14px;
+cursor:pointer;
+margin-top:15px;
+transition:0.3s;
+}
+.btn:hover{
+background:#ff2f76;
+}
+
+/* Envelope */
+.envelope{
+width:320px;
+height:200px;
+background:#ff8fb6;
+border-radius:12px;
+position:relative;
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+overflow:hidden;
+}
+
+.flap{
+position:absolute;
+width:100%;
+height:100px;
+background:#ff6fa5;
+top:0;
+left:0;
+transform-origin:top;
+transition:0.6s ease;
+z-index:3;
+}
+
+.seal{
+position:absolute;
+top:70px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+width:55px;
+height:55px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+z-index:4;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.letter{
+position:absolute;
+bottom:-170px;
+left:10%;
+width:80%;
+height:160px;
+background:white;
+border-radius:10px;
+padding:15px;
+box-sizing:border-box;
+transition:0.7s ease;
+overflow:auto;
+font-size:14px;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+.envelope.open .letter{
+bottom:20px;
+}
+
+/* Gallery */
+.gallery{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+width:100%;
+max-width:360px;
+}
+
+/* Quiz */
+.option{
+margin:8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" preload="auto" loop>
+<source src="https://files.catbox.moe/yoxlob.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Page 1 -->
+<div class="page active" id="p1">
+<img src="https://i.ibb.co/N2yBG9xZ/1770894523010.png">
+<h1>Something Beautiful For You 💖</h1>
+<button class="btn" onclick="start()">Open</button>
+</div>
+
+<!-- Page 2 Envelope -->
+<div class="page" id="p2">
+<div class="envelope" id="env">
+<div class="flap"></div>
+<div class="seal" onclick="openEnv()">💌</div>
+<div class="letter">
+My Tata ❤️<br><br>
+You are my calm,<br>
+my happiness,<br>
+my forever.<br><br>
+Forever Yours,<br>
+Nanay ❤️
+</div>
+</div>
+<button class="btn" onclick="next(3)">Next</button>
+</div>
+
+<!-- Page 3 Proposal -->
+<div class="page" id="p3">
+<img src="https://i.ibb.co/SpqtSqh/file-00000000376072078b08d9b3df005cfe.png">
+<h1>Will You Stay With Me Forever?</h1>
+<button class="btn" onclick="next(4)">Yes ❤️</button>
+</div>
+
+<!-- Page 4 Funny -->
+<div class="page" id="p4">
+<h1>Do You Love Me?</h1>
+<button class="btn" onclick="next(5)">Obviously Yes 😍</button>
+<button class="btn" onmouseover="move(this)">No 😜</button>
+</div>
+
+<!-- Page 5 Gallery -->
+<div class="page" id="p5">
+<h1>Our Beautiful Memories 💕</h1>
+<div class="gallery">
+<img src="https://i.ibb.co/3YdJLwq2/IMG-20260210-151451.png">
+<img src="https://i.ibb.co/fYsy697j/Polish-20260210-151605536.png">
+<img src="https://i.ibb.co/fd5LPwWC/file-0000000005a0720881fd4e2cf45eea99-1.png">
+<img src="https://i.ibb.co/JW1dsZp7/Polish-20260210-165306934.jpg">
+</div>
+<button class="btn" onclick="next(6)">Next</button>
+</div>
+
+<!-- Page 6 Final -->
+<div class="page" id="p6">
+<img src="https://i.ibb.co/xKzMvX9M/Polish-20260208-105327216.jpg">
+<h1>Forever & Always ❤️</h1>
+<button class="btn" onclick="next(1)">Replay</button>
+</div>
+
+<script>
+function start(){
+document.getElementById("music").play();
+next(2);
+}
+function next(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("p"+n).classList.add("active");
+}
+function openEnv(){
+document.getElementById("env").classList.add("open");
+}
+function move(btn){
+btn.style.position="absolute";
+btn.style.left=Math.random()*70+"%";
+btn.style.top=Math.random()*70+"%";
+}
+</script>
+
+</body>
+  </html>
